@@ -6,8 +6,8 @@ export const labExamples: LabExample[] = [
     brief: 'L’agence spatiale consigne ses missions : fusée, pas de tir, date et satellites embarqués. Un lancement peut transporter plusieurs satellites.',
     tableName: 'LANCEMENTS', terminal: 'CREATE TABLE missions (satellites...);', solution: 'Une ligne par satellite : la clé composée (id_mission, id_satellite) identifie chaque association.',
     proposals: [
-      { headers: ['MISSION', 'FUSÉE', 'SATELLITES'], rows: [['M-204', 'Ariane 6', 'Pléiades Neo 5, 6'], ['M-205', 'Falcon 9', 'Starlink-42']], verdict: 'wrong', description: 'Deux satellites dans une cellule : la valeur n’est pas atomique.' },
-      { headers: ['MISSION', 'FUSÉE', 'SAT. 1', 'SAT. 2', 'SAT. 3'], rows: [['M-204', 'Ariane 6', 'Pléiades 5', 'Pléiades 6', '—'], ['M-205', 'Falcon 9', 'Starlink-42', 'Starlink-43', 'Starlink-44']], verdict: 'wrong', description: 'Les colonnes Sat. 1, Sat. 2, Sat. 3 se répètent et imposent une limite artificielle.' },
+      { headers: ['MISSION', 'FUSÉE', 'SATELLITES'], rows: [['M-204', 'Ariane 6', 'Pléiades Neo 5, 6'], ['M-205', 'Falcon 9', 'Starlink-42']], verdict: 'wrong', description: 'Deux satellites dans une cellule : la valeur n’est pas atomique.', problemColumns: [2] },
+      { headers: ['MISSION', 'FUSÉE', 'SAT. 1', 'SAT. 2', 'SAT. 3'], rows: [['M-204', 'Ariane 6', 'Pléiades 5', 'Pléiades 6', '—'], ['M-205', 'Falcon 9', 'Starlink-42', 'Starlink-43', 'Starlink-44']], verdict: 'wrong', description: 'Les colonnes Sat. 1, Sat. 2, Sat. 3 se répètent et imposent une limite artificielle.', problemColumns: [2, 3, 4] },
       { headers: ['MISSION', 'FUSÉE', 'SATELLITE'], rows: [['M-204', 'Ariane 6', 'Pléiades Neo 5'], ['M-204', 'Ariane 6', 'Pléiades Neo 6'], ['M-205', 'Falcon 9', 'Starlink-42'], ['M-205', 'Falcon 9', 'Starlink-43']], verdict: 'right', description: 'Chaque ligne décrit un seul satellite. La clé composée mission + satellite distingue les associations.' },
     ],
   },
@@ -16,8 +16,8 @@ export const labExamples: LabExample[] = [
     brief: 'Une boutique en ligne garde les commandes, les clients et les articles achetés. Une commande peut contenir plusieurs produits, chacun avec sa quantité.',
     tableName: 'COMMANDES', terminal: 'INSERT INTO commandes (articles...) VALUES (...);', solution: 'Une ligne par article de commande, avec (id_commande, id_produit) comme clé composée.',
     proposals: [
-      { headers: ['COMMANDE', 'CLIENT', 'ARTICLES'], rows: [['C-731', 'Mina K.', 'Clavier ×1, Souris ×2'], ['C-732', 'Noé D.', 'Écran ×1']], verdict: 'wrong', description: 'La cellule Articles mélange plusieurs produits et quantités dans une seule valeur.' },
-      { headers: ['COMMANDE', 'CLIENT', 'PRODUIT 1', 'PRODUIT 2'], rows: [['C-731', 'Mina K.', 'Clavier ×1', 'Souris ×2'], ['C-732', 'Noé D.', 'Écran ×1', '—']], verdict: 'wrong', description: 'Produit 1 et Produit 2 sont un groupe répétitif. Une commande plus grande obligerait à ajouter une colonne.' },
+      { headers: ['COMMANDE', 'CLIENT', 'ARTICLES'], rows: [['C-731', 'Mina K.', 'Clavier ×1, Souris ×2'], ['C-732', 'Noé D.', 'Écran ×1']], verdict: 'wrong', description: 'La cellule Articles mélange plusieurs produits et quantités dans une seule valeur.', problemColumns: [2] },
+      { headers: ['COMMANDE', 'CLIENT', 'PRODUIT 1', 'PRODUIT 2'], rows: [['C-731', 'Mina K.', 'Clavier ×1', 'Souris ×2'], ['C-732', 'Noé D.', 'Écran ×1', '—']], verdict: 'wrong', description: 'Produit 1 et Produit 2 sont un groupe répétitif. Une commande plus grande obligerait à ajouter une colonne.', problemColumns: [2, 3] },
       { headers: ['COMMANDE', 'CLIENT', 'PRODUIT', 'QTÉ'], rows: [['C-731', 'Mina K.', 'Clavier', '1'], ['C-731', 'Mina K.', 'Souris', '2'], ['C-732', 'Noé D.', 'Écran', '1']], verdict: 'right', description: 'Une ligne par produit commandé. La quantité reste une valeur simple et chaque association est identifiable.' },
     ],
   },
@@ -26,8 +26,8 @@ export const labExamples: LabExample[] = [
     brief: 'Un hôtel enregistre les chambres réservées, les dates et les voyageurs qui occupent chaque chambre. Une réservation peut réunir plusieurs personnes.',
     tableName: 'RÉSERVATIONS', terminal: 'CREATE TABLE reservations (voyageurs...);', solution: 'Une ligne par voyageur et réservation, identifiée par (id_réservation, id_voyageur).',
     proposals: [
-      { headers: ['RÉSERVATION', 'CHAMBRE', 'VOYAGEURS'], rows: [['R-088', '204', 'Samira A., Léo A.'], ['R-089', '117', 'Éloi P.']], verdict: 'wrong', description: 'Plusieurs noms sont concaténés dans la même cellule Voyageurs.' },
-      { headers: ['RÉSERVATION', 'CHAMBRE', 'VOYAGEUR 1', 'VOYAGEUR 2'], rows: [['R-088', '204', 'Samira A.', 'Léo A.'], ['R-089', '117', 'Éloi P.', '—']], verdict: 'wrong', description: 'Les colonnes Voyageur 1 et Voyageur 2 répètent la même information et limitent la taille d’un groupe.' },
+      { headers: ['RÉSERVATION', 'CHAMBRE', 'VOYAGEURS'], rows: [['R-088', '204', 'Samira A., Léo A.'], ['R-089', '117', 'Éloi P.']], verdict: 'wrong', description: 'Plusieurs noms sont concaténés dans la même cellule Voyageurs.', problemColumns: [2] },
+      { headers: ['RÉSERVATION', 'CHAMBRE', 'VOYAGEUR 1', 'VOYAGEUR 2'], rows: [['R-088', '204', 'Samira A.', 'Léo A.'], ['R-089', '117', 'Éloi P.', '—']], verdict: 'wrong', description: 'Les colonnes Voyageur 1 et Voyageur 2 répètent la même information et limitent la taille d’un groupe.', problemColumns: [2, 3] },
       { headers: ['RÉSERVATION', 'CHAMBRE', 'VOYAGEUR'], rows: [['R-088', '204', 'Samira A.'], ['R-088', '204', 'Léo A.'], ['R-089', '117', 'Éloi P.']], verdict: 'right', description: 'Chaque voyageur occupe sa propre ligne. La réservation peut accueillir autant de voyageurs que nécessaire.' },
     ],
   },
@@ -36,8 +36,8 @@ export const labExamples: LabExample[] = [
     brief: 'Une application musicale conserve les playlists de ses membres et les morceaux qui les composent. Chaque playlist peut contenir beaucoup de titres.',
     tableName: 'PLAYLISTS', terminal: 'SELECT * FROM playlists WHERE titres...;', solution: 'Une ligne par morceau dans la playlist, identifiée par (id_playlist, id_morceau).',
     proposals: [
-      { headers: ['PLAYLIST', 'MEMBRE', 'TITRES'], rows: [['P-12', 'Jules', 'Soleil bleu, Minuit, Encore'], ['P-13', 'Awa', 'Rivage']], verdict: 'wrong', description: 'La liste de titres n’est pas une valeur atomique : impossible de filtrer proprement chaque morceau.' },
-      { headers: ['PLAYLIST', 'MEMBRE', 'TITRE 1', 'TITRE 2', 'TITRE 3'], rows: [['P-12', 'Jules', 'Soleil bleu', 'Minuit', 'Encore'], ['P-13', 'Awa', 'Rivage', '—', '—']], verdict: 'wrong', description: 'Les colonnes TITRE 1, TITRE 2, TITRE 3 sont répétitives et créent des cellules vides.' },
+      { headers: ['PLAYLIST', 'MEMBRE', 'TITRES'], rows: [['P-12', 'Jules', 'Soleil bleu, Minuit, Encore'], ['P-13', 'Awa', 'Rivage']], verdict: 'wrong', description: 'La liste de titres n’est pas une valeur atomique : impossible de filtrer proprement chaque morceau.', problemColumns: [2] },
+      { headers: ['PLAYLIST', 'MEMBRE', 'TITRE 1', 'TITRE 2', 'TITRE 3'], rows: [['P-12', 'Jules', 'Soleil bleu', 'Minuit', 'Encore'], ['P-13', 'Awa', 'Rivage', '—', '—']], verdict: 'wrong', description: 'Les colonnes TITRE 1, TITRE 2, TITRE 3 sont répétitives et créent des cellules vides.', problemColumns: [2, 3, 4] },
       { headers: ['PLAYLIST', 'MEMBRE', 'MORCEAU'], rows: [['P-12', 'Jules', 'Soleil bleu'], ['P-12', 'Jules', 'Minuit'], ['P-12', 'Jules', 'Encore'], ['P-13', 'Awa', 'Rivage']], verdict: 'right', description: 'Une ligne par morceau : les playlists peuvent grandir sans ajouter de colonnes.' },
     ],
   },
