@@ -3,12 +3,12 @@ import type { LabExample } from '../types'
 export const labExamples: LabExample[] = [
   {
     id: 'lancements', icon: '🚀', category: 'AÉROSPATIAL', title: 'Lancements spatiaux', subtitle: 'Une fusée. Plusieurs satellites.',
-    brief: 'L’agence spatiale consigne ses missions : fusée, pas de tir, date et satellites embarqués. Un lancement peut transporter plusieurs satellites.',
-    tableName: 'LANCEMENTS', terminal: 'CREATE TABLE missions (satellites...);', solution: 'Une ligne par satellite : la clé composée (id_mission, id_satellite) identifie chaque association.',
+    brief: 'L’agence note chaque lancement : la fusée, la date et les satellites à bord. Un lancement peut avoir plusieurs satellites.',
+    tableName: 'LANCEMENTS', terminal: 'Préparer le tableau des missions et satellites…', solution: 'Écris une ligne par satellite. Les numéros de la mission et du satellite permettent de retrouver chaque ligne.',
     proposals: [
-      { headers: ['MISSION', 'FUSÉE', 'SATELLITES'], rows: [['M-204', 'Ariane 6', 'Pléiades Neo 5, 6'], ['M-205', 'Falcon 9', 'Starlink-42']], verdict: 'wrong', description: 'Deux satellites dans une cellule : la valeur n’est pas atomique.', problemColumns: [2] },
-      { headers: ['MISSION', 'FUSÉE', 'SAT. 1', 'SAT. 2', 'SAT. 3'], rows: [['M-204', 'Ariane 6', 'Pléiades 5', 'Pléiades 6', '—'], ['M-205', 'Falcon 9', 'Starlink-42', 'Starlink-43', 'Starlink-44']], verdict: 'wrong', description: 'Les colonnes Sat. 1, Sat. 2, Sat. 3 se répètent et imposent une limite artificielle.', problemColumns: [2, 3, 4] },
-      { headers: ['MISSION', 'FUSÉE', 'SATELLITE'], rows: [['M-204', 'Ariane 6', 'Pléiades Neo 5'], ['M-204', 'Ariane 6', 'Pléiades Neo 6'], ['M-205', 'Falcon 9', 'Starlink-42'], ['M-205', 'Falcon 9', 'Starlink-43']], verdict: 'right', description: 'Chaque ligne décrit un seul satellite. La clé composée mission + satellite distingue les associations.' },
+      { headers: ['MISSION', 'FUSÉE', 'SATELLITES'], rows: [['M-204', 'Ariane 6', 'Pléiades Neo 5, 6'], ['M-205', 'Falcon 9', 'Starlink-42']], verdict: 'wrong', description: 'La case contient deux satellites. Mets un seul satellite dans chaque case.', problemColumns: [2] },
+      { headers: ['MISSION', 'FUSÉE', 'SAT. 1', 'SAT. 2', 'SAT. 3'], rows: [['M-204', 'Ariane 6', 'Pléiades 5', 'Pléiades 6', '—'], ['M-205', 'Falcon 9', 'Starlink-42', 'Starlink-43', 'Starlink-44']], verdict: 'wrong', description: 'Les colonnes Satellite 1, 2 et 3 se répètent. On ne sait pas quoi faire si une mission en a plus.', problemColumns: [2, 3, 4] },
+      { headers: ['MISSION', 'FUSÉE', 'SATELLITE'], rows: [['M-204', 'Ariane 6', 'Pléiades Neo 5'], ['M-204', 'Ariane 6', 'Pléiades Neo 6'], ['M-205', 'Falcon 9', 'Starlink-42'], ['M-205', 'Falcon 9', 'Starlink-43']], verdict: 'right', description: 'Chaque ligne contient un satellite. Le numéro de mission et celui du satellite permettent de reconnaître la ligne.' },
     ],
   },
   {
