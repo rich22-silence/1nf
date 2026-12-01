@@ -74,4 +74,6 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:
 .lab-finish-solution{width:min(520px,100%);margin:13px 0 20px;padding:13px 16px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--bg) 70%,transparent);text-align:left}
 .lab-finish-solution strong{color:var(--mint);font-size:11px}.lab-finish-solution p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
 .lab-finish-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.lab-missing-note{margin:-13px 0 22px;padding:11px 14px;border-left:2px solid var(--mint);border-radius:0 7px 7px 0;background:color-mix(in srgb,var(--mint) 7%,var(--surface));color:var(--muted);font-size:11px;line-height:1.65}
+.lab-missing-note strong{color:var(--mint)}
 @media(max-width:620px){.lab-complete-screen{margin:25px auto;padding:23px 16px}.lab-completion-character{width:138px;height:138px}.lab-finish-actions{width:100%;flex-direction:column}.lab-finish-actions .button{width:100%}}
